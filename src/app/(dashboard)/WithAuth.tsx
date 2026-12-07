@@ -42,8 +42,8 @@ const WithAuth = ({ children }: { children: React.ReactNode }) => {
         console.error("Error fetching user profile:", error);
         const status = (error as { response?: { status?: number } })?.response
           ?.status;
-        // Only force logout on explicit 401 Unauthorized
-        if (status === 401) {
+        // Force logout on 401 Unauthorized or 403 Forbidden (e.g. banned user)
+        if (status === 401 || status === 403) {
           Cookies.remove("token");
           router.replace("/login");
         } else {
