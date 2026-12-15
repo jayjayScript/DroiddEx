@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
-import Script from 'next/script'
+import TawkChat from "@/components/TawkChat";
 
 const CryptoWalletLanding = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -166,32 +166,7 @@ const CryptoWalletLanding = () => {
       </div>
 
       <div className="relative z-10">
-        <div className="">
-          <Script
-            id="smartsupp-chat"
-            strategy="afterInteractive"
-            className=""
-            dangerouslySetInnerHTML={{
-              __html: `
-                      var _smartsupp = _smartsupp || {};
-                      _smartsupp.key = 'd8b973298b1db936d185278ed8d7910a63ef916f';
-                      window.smartsupp||(function(d) {
-                        var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-                        s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-                        c.type='text/javascript';c.charset='utf-8';c.async=true;
-                        c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
-                      })(document);
-                    `,
-            }}
-          />
-
-          <noscript>
-            Powered by{" "}
-            <a href="https://www.smartsupp.com" target="_blank">
-              Smartsupp
-            </a>
-          </noscript>
-        </div>
+        <TawkChat />
         <nav
           className="relative z-50 px-4 py-4 md:px-8 backdrop-blur-sm border-b border-white/5"
           style={{ backgroundColor: "rgba(26, 26, 26, 0.4)" }}
